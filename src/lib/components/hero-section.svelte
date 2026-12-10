@@ -3,8 +3,8 @@
   import * as Tabs from "$lib/components/ui/tabs";
   import { docs, github, videovillage } from "$lib/site";
   import ArrowRight from "svelte-radix/ArrowRight.svelte";
-  import StarFilled from "svelte-radix/StarFilled.svelte";
   import { onMount } from "svelte";
+  import Star from "phosphor-svelte/lib/Star";
 
   const desktopBackends = [
     { id: "appkitbackend", platform: "macOS" },
@@ -94,8 +94,6 @@
 </script>
 
 <section class="hero">
-  <div class="hero-glow" aria-hidden="true"></div>
-
   <div class="hero-inner">
     <h1 class="hero-title">
       Native Swift apps.<br />
@@ -111,10 +109,12 @@
       <ButtonLink
         href={`${docs}/tutorials/swiftcrossui/quick-start`}
         size="lg"
-        className="btn-flat"
+        className="btn-flat get-started-button"
       >
         Get started
-        <ArrowRight size="18" ariaLabel="" />
+        <span class="hidden sm:inline">
+          <ArrowRight size="18" />
+        </span>
       </ButtonLink>
       <ButtonLink
         href={github}
@@ -123,7 +123,7 @@
         className="star-button"
       >
         <span class="star-button-content">
-          <StarFilled size="18" ariaLabel="" class="star" />
+          <Star size="18" weight="fill" class="star" />
           Star on GitHub
         </span>
         <div class="vertical-rule"></div>
