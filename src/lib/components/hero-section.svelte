@@ -107,7 +107,7 @@
 
     <div class="hero-actions">
       <ButtonLink
-        href={`${docs}/tutorials/swiftcrossui/quick-start`}
+        href="#quickstart"
         size="lg"
         className="btn-flat get-started-button"
       >
