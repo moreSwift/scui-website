@@ -23,6 +23,7 @@
   --icon-android: #34a853;
   --icon-windows: #0078d4;
   --icon-linux: #e95420;
+  --icon-star: #f0b429;
 
   --accent-gradient: linear-gradient(
     105deg,
@@ -64,6 +65,7 @@
   --icon-windows: #4cc2ff;
   --icon-linux: #ff8a4c;
   --active-install-platform: #ccd;
+  --icon-star: #f0b429;
 
   --accent-gradient: linear-gradient(
     105deg,
@@ -471,7 +473,7 @@ nav section {
 
 .star {
   flex-shrink: 0;
-  color: var(--icon-amber);
+  color: var(--icon-star);
 }
 
 .star-count {
