@@ -416,7 +416,7 @@ nav section {
 
 .hero-actions {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: none;
   align-items: center;
   justify-content: center;
   gap: 0.7rem;
@@ -452,8 +452,13 @@ nav section {
   margin: 0 0.1rem;
 }
 
+.get-started-button {
+  padding: 0 1.2rem !important;
+  width: auto !important;
+}
+
 .star-button {
-  padding: 0 1rem !important;
+  padding: 0 1.2rem !important;
   align-items: center;
 }
 
@@ -466,6 +471,10 @@ nav section {
 .star {
   flex-shrink: 0;
   color: var(--icon-amber);
+}
+
+.star-count {
+  font-weight: bold;
 }
 
 .hero-emphasis {
@@ -2490,11 +2499,6 @@ a.content-card:hover .card-icon {
     gap: 0.55rem;
   }
 
-  .hero-actions .btn {
-    flex: 1 1 auto;
-    min-width: 9.5rem;
-  }
-
   .hero-platforms-label {
     flex-basis: 100%;
   }
@@ -2637,9 +2641,9 @@ a.content-card:hover .card-icon {
     margin-left: -0.25rem;
   }
 
-  .hero-actions .btn {
-    min-width: 100%;
-  }
+  /* .hero-actions .btn { */
+  /* min-width: 100%; */
+  /* } */
 }
 
 @media (prefers-reduced-motion: reduce) {
