@@ -101,15 +101,15 @@ struct CounterApp: App {
 </script>
 
 <PageSection id="features">
-  <SectionHeading eyebrow="SwiftUI-style">
+  <SectionHeading>
     <svelte:fragment slot="title"
       >If you know SwiftUI,<br />you know SwiftCrossUI.</svelte:fragment
     >
     <svelte:fragment slot="lead">
       <p>
         Same <code>App</code>, <code>Scene</code> and <code>View</code>
-        structure. Same state, layout and presentation patterns. SwiftCrossUI
-        isn't a drop-in replacement, but there's very little new to learn.
+        structure. Same state, layout and presentation patterns. SwiftCrossUI isn't
+        a drop-in replacement, but there's very little new to learn.
       </p>
     </svelte:fragment>
   </SectionHeading>
@@ -123,10 +123,11 @@ struct CounterApp: App {
         <span class="code-file">CounterApp.swift</span>
       </div>
 
-      <pre class="code-body active"><code>{@html highlightSwift(counterSource)}</code></pre>
+      <pre class="code-body active"><code
+          >{@html highlightSwift(counterSource)}</code
+        ></pre>
 
       <div class="code-footer">
-        <span>Swift 5.10+</span>
         <a href={`${docs}/documentation/swiftcrossui/`}>
           Explore the API
           <ArrowRight size="14" ariaLabel="" />
@@ -137,29 +138,25 @@ struct CounterApp: App {
     <div class="code-notes">
       <ol class="code-annotations">
         <li class="code-annotation">
-          <span class="annotation-number">1</span>
           <div>
             <h3>Same structure</h3>
             <p>
               <code>App</code>, <code>Scene</code>, <code>View</code> and
-              <code>ViewBuilder</code> follow the same structure you already
-              use.
+              <code>ViewBuilder</code> follow the same structure you already use.
             </p>
           </div>
         </li>
         <li class="code-annotation">
-          <span class="annotation-number">2</span>
           <div>
             <h3>Same state model</h3>
             <p>
               <code>@State</code>, <code>@Binding</code>,
-              <code>@Environment</code> and <code>@AppStorage</code> work the
-              way you expect.
+              <code>@Environment</code> and <code>@AppStorage</code> work the way
+              you expect.
             </p>
           </div>
         </li>
         <li class="code-annotation">
-          <span class="annotation-number">3</span>
           <div>
             <h3>Same layout and presentation</h3>
             <p>

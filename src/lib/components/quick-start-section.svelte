@@ -43,13 +43,16 @@
 <PageSection id="quickstart" className="quickstart quickstart-band">
   <div class="quickstart-grid">
     <div class="quickstart-copy">
-      <p class="eyebrow">Quick start</p>
       <h2 class="section-title">Get started in minutes.</h2>
       <p class="section-lead">
         Swift Bundler creates the project, builds it, and runs it. The
         SwiftCrossUI template gives you a working window without any setup.
       </p>
-      <ButtonLink href={`${docs}/tutorials/swiftcrossui/quick-start`} size="lg">
+      <ButtonLink
+        href={`${docs}/tutorials/swiftcrossui/quick-start`}
+        size="lg"
+        className="btn-flat"
+      >
         Read the full guide
         <ArrowRight size="18" ariaLabel="" />
       </ButtonLink>

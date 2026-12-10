@@ -1,11 +1,10 @@
 <script lang="ts">
   import ButtonLink from "$lib/components/button-link.svelte";
-  import PlatformIcon from "$lib/components/platform-icon.svelte";
-  import SocialProof from "$lib/components/social-proof.svelte";
   import * as Tabs from "$lib/components/ui/tabs";
-  import { docs, github } from "$lib/site";
+  import { docs, github, videovillage } from "$lib/site";
   import ArrowRight from "svelte-radix/ArrowRight.svelte";
-  import GithubLogo from "svelte-radix/GithubLogo.svelte";
+  import StarFilled from "svelte-radix/StarFilled.svelte";
+  import { onMount } from "svelte";
 
   const desktopBackends = [
     { id: "appkitbackend", platform: "macOS" },
@@ -47,6 +46,51 @@
     mobilePlatforms.find(
       (platform) => platform.id === selectedMobilePlatform,
     ) ?? mobilePlatforms[0];
+
+  const fallbackStars = 1808;
+  const cacheKey = "swiftcrossui-social-proof";
+  const cacheDuration = 1000 * 60 * 60 * 6;
+
+  let stars = fallbackStars;
+
+  $: starLabel = stars.toLocaleString("en-US");
+
+  onMount(async () => {
+    try {
+      const cached = JSON.parse(localStorage.getItem(cacheKey) ?? "null");
+      if (
+        cached &&
+        Date.now() - cached.cachedAt < cacheDuration &&
+        typeof cached.stars === "number"
+      ) {
+        stars = cached.stars;
+        return;
+      }
+    } catch {
+      // Ignore malformed or unavailable storage and fall back to the API.
+    }
+
+    try {
+      const repoResponse = await fetch(
+        "https://api.github.com/repos/moreSwift/swift-cross-ui",
+      );
+
+      if (!repoResponse.ok) return;
+
+      const repo = await repoResponse.json();
+
+      if (typeof repo.stargazers_count === "number") {
+        stars = repo.stargazers_count;
+      }
+
+      localStorage.setItem(
+        cacheKey,
+        JSON.stringify({ stars, cachedAt: Date.now() }),
+      );
+    } catch {
+      // Keep the build-time values if GitHub is unavailable.
+    }
+  });
 </script>
 
 <section class="hero">
@@ -55,26 +99,41 @@
   <div class="hero-inner">
     <h1 class="hero-title">
       Native Swift apps.<br />
-      <span class="gradient-text">Everywhere.</span>
+      <span class="hero-emphasis">Everywhere.</span>
     </h1>
 
     <p class="hero-lead">
-      A SwiftUI-style framework for building native apps in Swift. Write your
-      UI once and run it on macOS, Linux, Windows, iOS, Android and tvOS.
+      A SwiftUI-style framework for building native apps in Swift. Write your UI
+      once and run it on macOS, Linux, Windows, iOS, Android and tvOS.
     </p>
 
     <div class="hero-actions">
-      <ButtonLink href={`${docs}/tutorials/swiftcrossui/quick-start`} size="lg">
+      <ButtonLink
+        href={`${docs}/tutorials/swiftcrossui/quick-start`}
+        size="lg"
+        className="btn-flat"
+      >
         Get started
         <ArrowRight size="18" ariaLabel="" />
       </ButtonLink>
-      <ButtonLink href={github} variant="outline" size="lg">
-        <GithubLogo size="18" ariaLabel="" />
-        View on GitHub
+      <ButtonLink
+        href={github}
+        variant="outline"
+        size="lg"
+        className="star-button"
+      >
+        <span class="star-button-content">
+          <StarFilled size="18" ariaLabel="" class="star" />
+          Star on GitHub
+        </span>
+        <div class="vertical-rule"></div>
+        <span class="star-count star-button-content">{starLabel}</span>
       </ButtonLink>
     </div>
 
-    <SocialProof />
+    <span class="used-in-production"
+      >Used in production by <a href={videovillage}>Video Village</a></span
+    >
   </div>
 
   <div class="showcase">

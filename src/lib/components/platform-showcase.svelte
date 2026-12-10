@@ -8,7 +8,7 @@
 </script>
 
 <PageSection id="platforms" muted>
-  <SectionHeading eyebrow="Platforms">
+  <SectionHeading>
     <svelte:fragment slot="title">Native widgets everywhere.</svelte:fragment>
     <svelte:fragment slot="lead">
       <p>

@@ -48,7 +48,7 @@
   <QuickStartSection />
 
   <PageSection id="examples" className="examples-section" muted>
-    <SectionHeading eyebrow="Examples">
+    <SectionHeading>
       <svelte:fragment slot="title">See what you can build.</svelte:fragment>
       <svelte:fragment slot="lead">
         SwiftCrossUI has 20+ example apps. See SwiftCrossUI in action for
