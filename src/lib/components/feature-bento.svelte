@@ -6,7 +6,7 @@
 </script>
 
 <PageSection muted>
-  <SectionHeading eyebrow="What's included">
+  <SectionHeading>
     <svelte:fragment slot="title"
       >Everything you need for everyday apps.</svelte:fragment
     >

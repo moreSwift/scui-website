@@ -7,7 +7,6 @@
 <section class="support-section">
   <div class="support-band">
     <div class="support-copy">
-      <p class="eyebrow">Support the project</p>
       <h2>Help keep SwiftCrossUI moving.</h2>
       <p>
         SwiftCrossUI is used in production, but it's still young. Some features

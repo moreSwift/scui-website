@@ -19,7 +19,6 @@
     </div>
 
     <div class="mobile-copy">
-      <p class="eyebrow">Mobile</p>
       <h2 class="section-title">Optimized for touch.</h2>
       <p class="section-lead">
         The same views and state work across desktop and mobile, with additional
