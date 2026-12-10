@@ -679,7 +679,7 @@ nav section {
   width: clamp(150px, 18vw, 228px);
   overflow: hidden;
   border: 6px solid #0a0b0f;
-  border-radius: 2.1rem;
+  border-radius: calc(clamp(150px, 18vw, 228px) * 0.15);
   background: #0a0b0f;
   box-shadow:
     0 0 0 1px rgba(255, 255, 255, 0.14),
@@ -2238,6 +2238,7 @@ a.content-card:hover .card-icon {
 @media (max-width: 1080px) {
   .phone-shot {
     width: clamp(140px, 17vw, 195px);
+    border-radius: calc(clamp(140px, 17vw, 195px) * 0.15);
   }
 
   .code-feature {
@@ -2360,7 +2361,7 @@ a.content-card:hover .card-icon {
     bottom: auto;
     width: min(150px, 40vw);
     border-width: 5px;
-    border-radius: 1.9rem;
+    border-radius: calc(min(150px, 40vw) * 0.15);
   }
 
   .caption-wide {
@@ -2474,6 +2475,7 @@ a.content-card:hover .card-icon {
     width: 132px;
     border-width: 5px;
     border-radius: 1.7rem;
+    border-radius: calc(132px * 0.15);
   }
 
   .showcase-caption {
