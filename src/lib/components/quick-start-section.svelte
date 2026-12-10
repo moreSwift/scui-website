@@ -64,9 +64,6 @@
 
     <div class="terminal-card">
       <div class="terminal-titlebar">
-        <div class="window-dots" aria-hidden="true">
-          <span></span><span></span><span></span>
-        </div>
         <span>Quick start</span>
         <div
           class="terminal-platforms"

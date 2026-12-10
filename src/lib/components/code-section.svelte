@@ -117,22 +117,16 @@ struct CounterApp: App {
   <div class="code-feature">
     <div class="code-window">
       <div class="code-titlebar">
-        <div class="window-dots" aria-hidden="true">
-          <span></span><span></span><span></span>
-        </div>
         <span class="code-file">CounterApp.swift</span>
-      </div>
-
-      <pre class="code-body active"><code
-          >{@html highlightSwift(counterSource)}</code
-        ></pre>
-
-      <div class="code-footer">
         <a href={`${docs}/documentation/swiftcrossui/`}>
           Explore the API
           <ArrowRight size="14" ariaLabel="" />
         </a>
       </div>
+
+      <pre class="code-body active"><code
+          >{@html highlightSwift(counterSource)}</code
+        ></pre>
     </div>
 
     <div class="code-notes">
