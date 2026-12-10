@@ -903,12 +903,9 @@ p code {
 }
 
 .code-file {
-  margin-left: auto;
-  overflow: hidden;
   color: #8b93a7;
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   font-size: 0.68rem;
-  text-overflow: ellipsis;
   white-space: nowrap;
 }
 
@@ -982,6 +979,20 @@ p code {
 }
 
 .code-footer a:hover {
+  text-decoration: underline;
+}
+
+.code-titlebar a {
+  font-size: 0.7rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  margin-left: auto;
+  color: #8bb4ff;
+  text-decoration: none;
+}
+
+.code-titlebar a:hover {
   text-decoration: underline;
 }
 
@@ -2580,11 +2591,6 @@ a.content-card:hover .card-icon {
   .code-titlebar {
     flex-wrap: nowrap;
     gap: 0.5rem;
-  }
-
-  .code-file {
-    width: auto;
-    margin-left: auto;
   }
 
   .code-body {
